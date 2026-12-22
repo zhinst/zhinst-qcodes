@@ -1,5 +1,8 @@
 # zhinst-qcodes Changelog
 
+## Version 0.8.4
+* Add support for Python 3.15
+
 ## Version 0.8.2
 * Fix the first `Only_invalid` snapshot of a session reading every parameter one at a time
   instead of in a single bulk node tree read (`#88`).
