@@ -30,6 +30,11 @@ jobs:
           - name: py314
             python: "3.14"
             tox: py314
+          - name: py315
+            python: "3.15"
+            tox: py315
+            # h5py (via qcodes) has no cp315 wheels yet and builds from source
+            hdf5: true
           - name: min
             python: "3.10"
             tox: min
@@ -39,6 +44,10 @@ jobs:
       - uses: "actions/setup-python@v7"
         with:
           python-version: "${{ matrix.python }}"
+      - name: "Install HDF5"
+        if: matrix.hdf5
+        run: sudo apt-get update && sudo apt-get install -y libhdf5-dev pkg-config
+
       - name: "Install dependencies"
         run: |
           set -xe
