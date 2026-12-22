@@ -2,6 +2,7 @@
 
 ## Version 0.8.4
 * Add support for Python 3.15
+* Drop support for Python 3.10
 
 ## Version 0.8.2
 * Fix the first `Only_invalid` snapshot of a session reading every parameter one at a time

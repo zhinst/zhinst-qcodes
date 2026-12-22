@@ -14,12 +14,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - name: py310
-            python: "3.10"
-            coverage: true
-            tox: py310
           - name: py311
             python: "3.11"
+            coverage: true
             tox: py311
           - name: py312
             python: "3.12"
@@ -36,7 +33,7 @@ jobs:
             # h5py (via qcodes) has no cp315 wheels yet and builds from source
             hdf5: true
           - name: min
-            python: "3.10"
+            python: "3.11"
             tox: min
 
     steps:
